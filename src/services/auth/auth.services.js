@@ -1,4 +1,4 @@
-import { resetAuthFailure } from "../../lib/api/axios";
+import { resetIsAuthFailure } from "../../shared/auth/auth.failure";
 import {
   clearAccessToken,
   setAccessToken,
@@ -9,7 +9,7 @@ export const login = async (data) => {
   const response = await loginRequest(data);
 
   setAccessToken(response.data?.accessToken);
-  resetAuthFailure();
+  resetIsAuthFailure();
   return response;
 };
 
@@ -25,6 +25,6 @@ export const logout = async () => {
     return Promise.reject(error);
   } finally {
     clearAccessToken();
-    resetAuthFailure();
+    resetIsAuthFailure();
   }
 };

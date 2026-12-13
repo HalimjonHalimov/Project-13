@@ -5,7 +5,10 @@ import {
   clearAccessToken,
 } from "../../shared/auth/token.store";
 
-import { triggerAuthFailure } from "../../shared/auth/auth.failure";
+import {
+  getIsAuthFailure,
+  triggerAuthFailure,
+} from "../../shared/auth/auth.failure";
 
 const BASEURL = import.meta.env.BASEURL || "URL123";
 
@@ -25,7 +28,7 @@ export const refreshAPI = axios.create({
   },
 });
 
-let isAuthFailure = false;
+let isAuthFailure = getIsAuthFailure();
 let refreshPromise = null;
 
 api.interceptors.request.use(
@@ -88,7 +91,3 @@ api.interceptors.response.use(
     }
   },
 );
-
-export const resetAuthFailure = () => {
-  isAuthFailure = false;
-};
